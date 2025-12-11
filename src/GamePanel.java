@@ -4,29 +4,32 @@ import java.awt.event.*;
 import java.util.Random;
 
 public class GamePanel extends JPanel implements ActionListener {
+    //variable declarations
     static final int SCREEN_WIDTH = 600;
     static final int SCREEN_HEIGHT = 600;
     static final int UNIT_SIZE = 25;
     static final int GAME_UNITS = (SCREEN_WIDTH/UNIT_SIZE) * (SCREEN_HEIGHT/UNIT_SIZE);
     static final int DELAY = 75;
+    //snake body arrays
     final int x[]= new int[GAME_UNITS];
     final int y[]= new int[GAME_UNITS];
-    int bodyParts = 6;
-    int applesEaten;
-    int appleX;
+    //Game state variable
+    int bodyParts = 6;//starting snake length
+    int applesEaten;//score
+    int appleX;//apple coordinates
     int appleY;
-    char direction = 'R';
-    boolean running = false;
-    Timer timer;
-    Random random;
+    char direction = 'R';//direction
+    boolean running = false;//GAME RUNNING OR GAME OVER
+    Timer timer; //moves snakes every X ms
+    Random random; //generates apple location
 
     GamePanel()
     {
-        random = new Random();
-        this.setPreferredSize(new Dimension(SCREEN_WIDTH,SCREEN_HEIGHT));
-        this.setBackground(Color.black);
-        this.setFocusable(true);
-        this.addKeyListener(new MyKeyAdapter());
+        random = new Random();//Used to place apples in random grid positions.
+        this.setPreferredSize(new Dimension(SCREEN_WIDTH,SCREEN_HEIGHT));//Determines size sent to GameFrame.pack()
+        this.setBackground(Color.black);//game area bg
+        this.setFocusable(true);//panel must receive keyboard input
+        this.addKeyListener(new MyKeyAdapter());//Registers keyboard controls (arrow keys).
         startGame();
     }
 
